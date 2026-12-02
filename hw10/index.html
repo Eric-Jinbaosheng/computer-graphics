@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anon Chihaya · Rehearsal Room</title>
+<style>
+:root{color-scheme:light;--ink:#293b37;--muted:#52665e;--paper:#f8f6ef;--line:#c6c9bb;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1520px;margin:auto;padding:0 clamp(16px,4.8vw,78px)}
+header,footer{display:flex;align-items:center;justify-content:space-between}
+header{height:76px}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.6px;display:flex;gap:12px;align-items:center}
+.pick{display:inline-block;width:20px;height:23px;background:var(--ink);border-radius:60% 55% 72% 26%;transform:rotate(-38deg);position:relative}
+.pick:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:var(--paper);left:8px;top:5px}
+.band{font:700 13px var(--mono);letter-spacing:-.6px}
+.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid #b8c9bc;border-radius:3px;height:min(74vh,815px);min-height:440px;background-color:#dbeadf;background-image:radial-gradient(ellipse at 73% 32%,#f2f6e380 0%,transparent 55%),linear-gradient(115deg,#d8ebdd 2%,#d2e6da 51%,#e7ead7)}
+.print{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#59786730 .7px,transparent .85px);background-size:7px 7px;mask-image:linear-gradient(145deg,#0009,transparent 46%,#0008)}
+.disc{position:absolute;pointer-events:none;width:min(62vw,840px);aspect-ratio:1;left:65%;top:49%;transform:translate(-50%,-50%);border:1px solid #fafbed9c;border-radius:50%;z-index:-1}
+.disc:before,.disc:after{content:"";position:absolute;inset:5.5%;border:1px solid #f6f9e8a8;border-radius:50%}.disc:after{inset:11%;background:#f2f1d744;border-color:#f9f8eb66}
+.caption{position:absolute;top:41%;left:5.7%;pointer-events:none;z-index:2;transform:translateY(-35%)}
+.role,.japanese,.footlabel,.tempo label{font:600 11px var(--mono);letter-spacing:.14em}
+.role{margin:0 0 20px;display:flex;align-items:center;gap:9px}.role:before{content:"";width:25px;height:2px;background:var(--ink)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-style:italic;font-size:clamp(58px,7.2vw,110px);line-height:.88;letter-spacing:-.072em;margin:0 0 24px -.055em}
+h1 span{display:block}
+.japanese{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:17px;letter-spacing:.25em}
+#scene{position:absolute;width:69%;height:100%;right:0;top:0;touch-action:none;cursor:grab;outline-offset:-5px}
+#scene:active{cursor:grabbing}
+.floor-label{position:absolute;bottom:20px;left:22px;margin:0;font:10px var(--mono);letter-spacing:.08em;color:#566d61;pointer-events:none}
+.spark{position:absolute;color:#fcfff1;pointer-events:none;font:32px Georgia}.s1{left:43%;top:20%}.s2{right:9%;top:33%;font-size:19px}.s3{left:40%;bottom:24%;font-size:15px}
+footer{gap:18px;min-height:75px;border-bottom:1px solid var(--line)}
+.controls,.tempo,.play,.reset,.dots{display:flex;align-items:center}.controls{gap:14px}
+button{color:var(--ink);font:inherit;cursor:pointer;border:none;background:transparent}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #815060;outline-offset:3px}
+.play{font-family:inherit;font-weight:650;font-size:13px;background:var(--ink);color:white;padding:10px 16px;border-radius:24px;gap:9px;min-width:87px;justify-content:center}
+.play i{width:9px;height:11px;border-left:3px solid;border-right:3px solid}.play[aria-pressed=false] i{width:0;border:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid;height:0}
+.reset{gap:6px;font-family:inherit;font-weight:550;font-size:13px;padding:8px 2px}.reset span{font-size:20px;font-weight:400}
+.tempo{gap:12px}.tempo label,.footlabel{font-size:10px}.tempo output{font:12px var(--mono);min-width:54px}
+input{accent-color:var(--ink);width:clamp(65px,9vw,145px);height:4px;cursor:pointer}
+.dots{gap:4px}.dots b{display:block;height:6px;width:6px;border-radius:50%;background:#cbd2c7}.dots b.on{background:#9f5865}
+#status{position:absolute;bottom:7%;left:56%;max-width:35%;font:13px var(--mono)}
+@media(max-width:700px){header{height:56px}.stage{height:min(77vh,690px);min-height:470px}.caption{top:21px;left:21px;transform:none}.role{font-size:9px;margin:0 0 9px}.role:before{width:15px}h1{font-size:clamp(34px,7vw,46px);letter-spacing:-.065em;margin:0 0 6px}h1 span{display:inline}h1 span+span:before{content:" "}.japanese{font-size:12px}.disc{width:110%;left:53%;top:58%}#scene{width:100%;height:calc(100% - 78px);top:78px}.s1{left:17%;top:40%}.s2{right:9%;top:20%}.s3{left:10%;bottom:14%}.floor-label{bottom:10px;left:11px;font-size:8px}footer{gap:9px;min-height:64px}.controls{gap:8px}.tempo{gap:6px}.tempo label,.dots{display:none}.tempo output{font-size:10px;min-width:44px}.play{min-width:64px;padding:8px 11px}.reset{font-size:12px}}
+@media(max-height:520px) and (min-width:701px){header{height:45px}.stage{min-height:320px;height:72vh}footer{min-height:48px}}
+
+:root{--paper:#fbf8f1;--ink:#463c40;--line:#d9ccbf;--muted:#76646a}
+.stage{background:#fbf0de;border:1.5px solid #c8afa0}
+.print{background-image:radial-gradient(#c987714a 1px,transparent 1.1px);background-size:8px 8px;mask-image:linear-gradient(131deg,#0009,transparent 40%,transparent 70%,#000)}
+.disc{width:min(47vw,660px);left:66%;top:50%;background:#f6c9be;border:0}
+.disc:before{inset:-4.5%;border:1px solid #deb9a6}.disc:after{inset:-8.2%;border:1px dashed #dfbba8;background:transparent}
+.caption{left:6.3%}
+h1{font:800 clamp(54px,6.35vw,102px)/.88 "Arial Rounded MT Bold","Avenir Next",Arial,sans-serif;letter-spacing:-.082em;color:#4a3d44}
+.role{color:#7b525e;margin-bottom:20px}
+.japanese{font-weight:750;font-size:19px;color:#7a555c;letter-spacing:.2em}
+.spark{color:#fff5df;text-shadow:1px 1px #b88f86}.s1{left:44%;top:24%}.s2{right:9%;top:31%}.s3{left:45%;bottom:23%}
+.floor-label{color:#805e61;letter-spacing:.045em}
+.band{color:#71505d}.dots b.on{background:#b76079}
+@media(max-width:700px){.caption{top:20px;left:20px}.role{margin-bottom:7px}.japanese{font-size:12px}h1{font-size:clamp(32px,7vw,46px)}.disc{width:77%;left:51%;top:55%}.s1{left:13%;top:36%}.s2{top:24%}.s3{left:14%}}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><i class="pick" aria-hidden="true"></i>Rehearsal Room</div><span class="band">MyGO!!!!!</span></header>
+<section class="stage" aria-labelledby="title">
+<div class="print"></div><div class="disc"></div>
+<div class="caption"><p class="role">RHYTHM GUITAR</p><h1 id="title"><span>Anon</span><span>Chihaya</span></h1><div class="japanese" lang="ja">千早 愛音</div></div>
+<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
+<canvas id="scene" tabindex="0" aria-label="Anon plays guitar in her Haneoka school uniform. Drag to tilt this articulated cel-shaded relief or use the arrow keys."></canvas>
+<p class="floor-label">DRAG TO TILT · ← →</p><div role="status" id="status">Building the cel model…</div>
+</section>
+<footer><div class="controls"><button class="play" id="play" aria-pressed="true"><i aria-hidden="true"></i><span>Pause</span></button><button class="reset" id="reset"><span aria-hidden="true">↺</span>Reset view</button></div>
+<div class="tempo"><label for="bpm">TEMPO</label><input type="range" id="bpm" min="72" max="160" value="112" aria-label="Tempo in beats per minute"><output for="bpm" id="speed">112 BPM</output><div class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></div></div>
+</footer></main>
+<!-- Computer graphics assignment, adapted from nov25/example4.html.
+     The original classroom Marching Cubes lookup table follows. No downloads or build step. -->
+<script>
+   var table = [
+      /*   0 */  [ ],
+      /*   1 */  [ 0,2,0,1,0,0  ],
+      /*   2 */  [ 0,0,1,1,1,2  ],
+      /*   3 */  [ 0,2,0,1,1,1, 0,2,1,1,1,2  ],
+      /*   4 */  [ 0,1,2,2,2,0  ],
+      /*   5 */  [ 0,2,2,0,0,0, 0,2,2,2,2,0  ],
+      /*   6 */  [ 2,2,2,0,0,1, 0,0,1,1,1,2  ],
+      /*   7 */  [ 2,0,1,1,1,2, 2,0,1,2,2,2, 2,2,1,2,0,2  ],
+      /*   8 */  [ 2,0,3,2,1,1  ],
+      /*   9 */  [ 0,2,0,1,0,0, 2,0,3,2,1,1  ],
+      /*  10 */  [ 0,0,3,2,1,2, 0,0,2,0,3,2  ],
+      /*  11 */  [ 0,1,2,0,3,2, 0,1,3,2,0,2, 0,2,3,2,1,2  ],
+      /*  12 */  [ 0,1,2,2,3,2, 0,1,3,2,1,1  ],
+      /*  13 */  [ 0,0,3,2,1,1, 0,0,0,2,3,2, 0,2,2,2,3,2  ],
+      /*  14 */  [ 0,1,1,2,0,0, 0,1,2,2,1,2, 2,2,3,2,1,2  ],
+      /*  15 */  [ 0,2,2,2,1,2, 1,2,2,2,3,2  ],
+      /*  16 */  [ 0,2,4,0,4,1  ],
+      /*  17 */  [ 0,1,0,0,4,0, 0,1,4,0,4,1  ],
+      /*  18 */  [ 4,1,0,2,4,0, 0,0,1,1,1,2  ],
+      /*  19 */  [ 4,0,1,1,1,2, 4,0,4,1,1,1, 4,1,0,1,1,1  ],
+      /*  20 */  [ 4,0,4,1,0,2, 0,1,2,2,2,0  ],
+      /*  21 */  [ 4,1,2,2,2,0, 4,1,2,0,4,0, 4,0,2,0,0,0  ],
+      /*  22 */  [ 1,1,1,2,0,0, 2,0,0,1,2,2, 4,0,4,1,0,2  ],
+      /*  23 */  [ 4,1,2,2,2,0, 4,1,2,0,4,0, 4,0,2,0,1,1, 4,0,1,1,1,2  ],
+      /*  24 */  [ 0,2,4,0,4,1, 2,0,3,2,1,1  ],
+      /*  25 */  [ 4,1,0,0,4,0, 4,1,0,1,0,0, 3,2,1,1,2,0  ],
+      /*  26 */  [ 2,0,3,2,1,2, 2,0,1,2,0,0, 4,1,0,2,4,0  ],
+      /*  27 */  [ 0,1,4,0,4,1, 4,0,0,1,3,2, 0,1,2,0,3,2, 4,0,3,2,1,2  ],
+      /*  28 */  [ 1,1,2,2,3,2, 1,1,0,1,2,2, 4,0,4,1,0,2  ],
+      /*  29 */  [ 0,0,4,0,4,1, 4,1,3,2,0,0, 0,0,3,2,1,1, 4,1,2,2,3,2  ],
+      /*  30 */  [ 0,2,4,0,4,1, 0,1,1,2,0,0, 0,1,2,2,1,2, 2,2,3,2,1,2  ],
+      /*  31 */  [ 4,1,1,2,4,0, 4,1,2,2,1,2, 2,2,3,2,1,2  ],
+      /*  32 */  [ 4,0,1,2,5,1  ],
+      /*  33 */  [ 0,1,0,0,0,2, 4,0,1,2,5,1  ],
+      /*  34 */  [ 0,0,1,1,5,1, 0,0,5,1,4,0  ],
+      /*  35 */  [ 0,2,5,1,4,0, 0,2,0,1,5,1, 0,1,1,1,5,1  ],
+      /*  36 */  [ 0,1,2,2,2,0, 4,0,1,2,5,1  ],
+      /*  37 */  [ 2,2,2,0,0,0, 2,2,0,0,0,2, 5,1,4,0,1,2  ],
+      /*  38 */  [ 4,0,1,1,5,1, 4,0,0,0,1,1, 2,2,2,0,0,1  ],
+      /*  39 */  [ 0,2,2,2,2,0, 2,0,5,1,0,2, 0,2,5,1,4,0, 2,0,1,1,5,1  ],
+      /*  40 */  [ 4,0,1,2,5,1, 1,1,2,0,3,2  ],
+      /*  41 */  [ 0,1,0,0,0,2, 2,0,3,2,1,1, 4,0,1,2,5,1  ],
+      /*  42 */  [ 5,1,2,0,3,2, 5,1,4,0,2,0, 4,0,0,0,2,0  ],
+      /*  43 */  [ 5,1,2,0,3,2, 5,1,4,0,2,0, 4,0,0,1,2,0, 4,0,0,2,0,1  ],
+      /*  44 */  [ 0,1,2,2,3,2, 0,1,3,2,1,1, 4,0,1,2,5,1  ],
+      /*  45 */  [ 1,2,5,1,4,0, 0,0,3,2,1,1, 0,0,0,2,3,2, 0,2,2,2,3,2  ],
+      /*  46 */  [ 0,0,5,1,4,0, 5,1,0,0,2,2, 0,0,0,1,2,2, 5,1,2,2,3,2  ],
+      /*  47 */  [ 4,0,3,2,5,1, 4,0,0,2,3,2, 0,2,2,2,3,2  ],
+      /*  48 */  [ 0,2,5,1,4,1, 0,2,1,2,5,1  ],
+      /*  49 */  [ 0,0,1,2,5,1, 0,0,5,1,0,1, 0,1,5,1,4,1  ],
+      /*  50 */  [ 0,2,0,0,1,1, 0,2,1,1,4,1, 4,1,1,1,5,1  ],
+      /*  51 */  [ 0,1,1,1,4,1, 1,1,5,1,4,1  ],
+      /*  52 */  [ 1,2,5,1,4,1, 1,2,4,1,0,2, 2,0,0,1,2,2  ],
+      /*  53 */  [ 0,0,2,2,2,0, 2,2,0,0,5,1, 0,0,1,2,5,1, 2,2,5,1,4,1  ],
+      /*  54 */  [ 0,1,2,2,2,0, 0,2,0,0,1,1, 0,2,1,1,4,1, 4,1,1,1,5,1  ],
+      /*  55 */  [ 2,2,2,0,1,1, 2,2,1,1,4,1, 4,1,1,1,5,1  ],
+      /*  56 */  [ 0,2,5,1,4,1, 0,2,1,2,5,1, 2,0,3,2,1,1  ],
+      /*  57 */  [ 1,1,2,0,3,2, 0,0,1,2,5,1, 0,0,5,1,0,1, 0,1,5,1,4,1  ],
+      /*  58 */  [ 0,0,2,0,3,2, 3,2,4,1,0,0, 0,0,4,1,0,2, 3,2,5,1,4,1  ],
+      /*  59 */  [ 2,0,3,2,5,1, 2,0,5,1,0,1, 0,1,5,1,4,1  ],
+      /*  60 */  [ 0,2,5,1,4,1, 0,2,1,2,5,1, 0,1,3,2,1,1, 0,1,2,2,3,2  ],
+      /*  61 */  [ 4,1,2,2,3,2, 4,1,3,2,5,1, 0,0,1,2,1,1  ],
+      /*  62 */  [ 5,1,2,2,3,2, 5,1,4,1,2,2, 0,0,0,1,0,2  ],
+      /*  63 */  [ 4,1,2,2,3,2, 4,1,3,2,5,1  ],
+      /*  64 */  [ 4,1,6,0,2,2  ],
+      /*  65 */  [ 0,0,0,2,0,1, 4,1,6,0,2,2  ],
+      /*  66 */  [ 0,0,1,1,1,2, 4,1,6,0,2,2  ],
+      /*  67 */  [ 1,2,0,1,1,1, 1,2,0,2,0,1, 6,0,2,2,4,1  ],
+      /*  68 */  [ 0,1,6,0,2,0, 0,1,4,1,6,0  ],
+      /*  69 */  [ 0,2,4,1,6,0, 0,2,6,0,0,0, 0,0,6,0,2,0  ],
+      /*  70 */  [ 4,1,6,0,2,0, 4,1,2,0,0,1, 1,2,0,0,1,1  ],
+      /*  71 */  [ 0,2,1,1,1,2, 1,1,0,2,6,0, 0,2,4,1,6,0, 1,1,6,0,2,0  ],
+      /*  72 */  [ 4,1,6,0,2,2, 2,0,3,2,1,1  ],
+      /*  73 */  [ 1,1,2,0,3,2, 0,0,0,2,0,1, 6,0,2,2,4,1  ],
+      /*  74 */  [ 0,0,3,2,1,2, 0,0,2,0,3,2, 4,1,6,0,2,2  ],
+      /*  75 */  [ 2,2,4,1,6,0, 0,1,2,0,3,2, 0,1,3,2,0,2, 0,2,3,2,1,2  ],
+      /*  76 */  [ 6,0,3,2,1,1, 6,0,1,1,4,1, 4,1,1,1,0,1  ],
+      /*  77 */  [ 4,1,0,0,0,2, 4,1,6,0,0,0, 6,0,1,1,0,0, 6,0,3,2,1,1  ],
+      /*  78 */  [ 0,1,4,1,6,0, 6,0,1,2,0,1, 0,1,1,2,0,0, 6,0,3,2,1,2  ],
+      /*  79 */  [ 4,1,6,0,3,2, 4,1,3,2,0,2, 0,2,3,2,1,2  ],
+      /*  80 */  [ 0,2,4,0,6,0, 0,2,6,0,2,2  ],
+      /*  81 */  [ 0,1,6,0,2,2, 0,1,0,0,6,0, 0,0,4,0,6,0  ],
+      /*  82 */  [ 2,2,4,0,6,0, 2,2,0,2,4,0, 1,1,1,2,0,0  ],
+      /*  83 */  [ 0,1,1,1,1,2, 1,2,6,0,0,1, 0,1,6,0,2,2, 1,2,4,0,6,0  ],
+      /*  84 */  [ 0,2,2,0,0,1, 0,2,4,0,2,0, 4,0,6,0,2,0  ],
+      /*  85 */  [ 0,0,4,0,2,0, 2,0,4,0,6,0  ],
+      /*  86 */  [ 0,0,1,1,1,2, 0,2,2,0,0,1, 0,2,4,0,2,0, 4,0,6,0,2,0  ],
+      /*  87 */  [ 1,2,2,0,1,1, 1,2,4,0,2,0, 4,0,6,0,2,0  ],
+      /*  88 */  [ 0,2,4,0,6,0, 0,2,6,0,2,2, 1,1,2,0,3,2  ],
+      /*  89 */  [ 2,0,3,2,1,1, 0,1,6,0,2,2, 0,1,0,0,6,0, 0,0,4,0,6,0  ],
+      /*  90 */  [ 0,2,4,0,6,0, 0,2,6,0,2,2, 0,0,2,0,3,2, 0,0,3,2,1,2  ],
+      /*  91 */  [ 4,0,3,2,1,2, 4,0,6,0,3,2, 0,1,2,0,2,2  ],
+      /*  92 */  [ 0,1,3,2,1,1, 3,2,0,1,4,0, 0,1,0,2,4,0, 3,2,4,0,6,0  ],
+      /*  93 */  [ 1,1,6,0,3,2, 1,1,0,0,6,0, 0,0,4,0,6,0  ],
+      /*  94 */  [ 6,0,3,2,1,2, 6,0,1,2,4,0, 0,1,0,2,0,0  ],
+      /*  95 */  [ 4,0,3,2,1,2, 4,0,6,0,3,2  ],
+      /*  96 */  [ 2,2,4,1,6,0, 4,0,1,2,5,1  ],
+      /*  97 */  [ 5,1,4,0,1,2, 6,0,2,2,4,1, 0,0,0,2,0,1  ],
+      /*  98 */  [ 0,0,1,1,5,1, 0,0,5,1,4,0, 2,2,4,1,6,0  ],
+      /*  99 */  [ 4,1,6,0,2,2, 0,2,5,1,4,0, 0,2,0,1,5,1, 0,1,1,1,5,1  ],
+      /* 100 */  [ 0,1,6,0,2,0, 0,1,4,1,6,0, 1,2,5,1,4,0  ],
+      /* 101 */  [ 4,0,1,2,5,1, 0,2,4,1,6,0, 0,2,6,0,0,0, 0,0,6,0,2,0  ],
+      /* 102 */  [ 0,1,6,0,2,0, 0,1,4,1,6,0, 0,0,5,1,4,0, 0,0,1,1,5,1  ],
+      /* 103 */  [ 2,0,1,1,5,1, 2,0,5,1,6,0, 0,2,4,1,4,0  ],
+      /* 104 */  [ 4,1,6,0,2,2, 4,0,1,2,5,1, 2,0,3,2,1,1  ],
+      /* 105 */  [ 0,2,0,1,0,0, 4,1,6,0,2,2, 1,1,2,0,3,2, 4,0,1,2,5,1  ],
+      /* 106 */  [ 6,0,2,2,4,1, 5,1,2,0,3,2, 5,1,4,0,2,0, 4,0,0,0,2,0  ],
+      /* 107 */  [ 5,1,6,0,3,2, 4,0,0,2,4,1, 2,0,2,2,0,1  ],
+      /* 108 */  [ 5,1,4,0,1,2, 6,0,3,2,1,1, 6,0,1,1,4,1, 4,1,1,1,0,1  ],
+      /* 109 */  [ 4,1,4,0,0,2, 6,0,3,2,5,1, 0,0,1,2,1,1  ],
+      /* 110 */  [ 0,1,4,0,0,0, 0,1,4,1,4,0, 3,2,5,1,6,0  ],
+      /* 111 */  [ 0,2,4,1,4,0, 6,0,3,2,5,1  ],
+      /* 112 */  [ 6,0,1,2,5,1, 6,0,2,2,1,2, 2,2,0,2,1,2  ],
+      /* 113 */  [ 0,1,6,0,2,2, 0,1,0,0,6,0, 0,0,5,1,6,0, 0,0,1,2,5,1  ],
+      /* 114 */  [ 0,2,6,0,2,2, 6,0,0,2,1,1, 0,2,0,0,1,1, 6,0,1,1,5,1  ],
+      /* 115 */  [ 2,2,5,1,6,0, 2,2,0,1,5,1, 0,1,1,1,5,1  ],
+      /* 116 */  [ 0,2,1,2,5,1, 5,1,2,0,0,2, 0,2,2,0,0,1, 5,1,6,0,2,0  ],
+      /* 117 */  [ 1,2,5,1,6,0, 1,2,6,0,0,0, 0,0,6,0,2,0  ],
+      /* 118 */  [ 6,0,1,1,5,1, 6,0,2,0,1,1, 0,2,0,0,0,1  ],
+      /* 119 */  [ 2,0,1,1,5,1, 2,0,5,1,6,0  ],
+      /* 120 */  [ 3,2,1,1,2,0, 6,0,1,2,5,1, 6,0,2,2,1,2, 2,2,0,2,1,2  ],
+      /* 121 */  [ 0,1,2,0,2,2, 0,0,1,2,1,1, 6,0,3,2,5,1  ],
+      /* 122 */  [ 0,2,0,0,2,0, 0,2,2,0,2,2, 5,1,6,0,3,2  ],
+      /* 123 */  [ 0,1,2,0,2,2, 6,0,3,2,5,1  ],
+      /* 124 */  [ 0,2,1,1,0,1, 0,2,1,2,1,1, 6,0,3,2,5,1  ],
+      /* 125 */  [ 0,0,1,2,1,1, 5,1,6,0,3,2  ],
+      /* 126 */  [ 0,2,0,0,0,1, 6,0,3,2,5,1  ],
+      /* 127 */  [ 6,0,3,2,5,1  ],
+      /* 128 */  [ 6,0,5,1,3,2  ],
+      /* 129 */  [ 0,2,0,1,0,0, 6,0,5,1,3,2  ],
+      /* 130 */  [ 0,0,1,1,1,2, 5,1,3,2,6,0  ],
+      /* 131 */  [ 0,2,0,1,1,1, 0,2,1,1,1,2, 6,0,5,1,3,2  ],
+      /* 132 */  [ 0,1,2,2,2,0, 6,0,5,1,3,2  ],
+      /* 133 */  [ 0,2,2,0,0,0, 0,2,2,2,2,0, 5,1,3,2,6,0  ],
+      /* 134 */  [ 0,1,2,2,2,0, 0,0,1,1,1,2, 6,0,5,1,3,2  ],
+      /* 135 */  [ 3,2,6,0,5,1, 2,0,1,1,1,2, 2,0,1,2,2,2, 2,2,1,2,0,2  ],
+      /* 136 */  [ 2,0,5,1,1,1, 2,0,6,0,5,1  ],
+      /* 137 */  [ 6,0,5,1,1,1, 6,0,1,1,2,0, 0,2,0,1,0,0  ],
+      /* 138 */  [ 1,2,6,0,5,1, 1,2,0,0,6,0, 0,0,2,0,6,0  ],
+      /* 139 */  [ 1,2,0,2,0,1, 0,1,6,0,1,2, 1,2,6,0,5,1, 0,1,2,0,6,0  ],
+      /* 140 */  [ 2,2,6,0,5,1, 2,2,5,1,0,1, 0,1,5,1,1,1  ],
+      /* 141 */  [ 2,2,0,0,0,2, 0,0,2,2,5,1, 2,2,6,0,5,1, 0,0,5,1,1,1  ],
+      /* 142 */  [ 5,1,1,2,0,0, 5,1,0,0,6,0, 6,0,0,0,0,1, 6,0,0,1,2,2  ],
+      /* 143 */  [ 6,0,5,1,1,2, 6,0,1,2,2,2, 2,2,1,2,0,2  ],
+      /* 144 */  [ 0,2,4,0,4,1, 6,0,5,1,3,2  ],
+      /* 145 */  [ 0,1,0,0,4,0, 0,1,4,0,4,1, 3,2,6,0,5,1  ],
+      /* 146 */  [ 4,1,0,2,4,0, 6,0,5,1,3,2, 0,0,1,1,1,2  ],
+      /* 147 */  [ 5,1,3,2,6,0, 4,0,1,1,1,2, 4,0,4,1,1,1, 4,1,0,1,1,1  ],
+      /* 148 */  [ 5,1,3,2,6,0, 4,0,4,1,0,2, 2,0,0,1,2,2  ],
+      /* 149 */  [ 6,0,5,1,3,2, 4,1,2,2,2,0, 4,1,2,0,4,0, 4,0,2,0,0,0  ],
+      /* 150 */  [ 0,2,4,0,4,1, 0,1,2,2,2,0, 5,1,3,2,6,0, 0,0,1,1,1,2  ],
+      /* 151 */  [ 4,1,2,2,6,0, 4,0,5,1,1,2, 2,0,1,1,3,2  ],
+      /* 152 */  [ 2,0,5,1,1,1, 2,0,6,0,5,1, 0,2,4,0,4,1  ],
+      /* 153 */  [ 0,1,0,0,4,0, 0,1,4,0,4,1, 2,0,6,0,5,1, 2,0,5,1,1,1  ],
+      /* 154 */  [ 4,0,4,1,0,2, 1,2,6,0,5,1, 1,2,0,0,6,0, 0,0,2,0,6,0  ],
+      /* 155 */  [ 0,1,2,0,6,0, 0,1,6,0,4,1, 1,2,4,0,5,1  ],
+      /* 156 */  [ 4,1,0,2,4,0, 2,2,6,0,5,1, 2,2,5,1,0,1, 0,1,5,1,1,1  ],
+      /* 157 */  [ 0,0,5,1,1,1, 0,0,4,0,5,1, 2,2,6,0,4,1  ],
+      /* 158 */  [ 5,1,1,2,4,0, 6,0,4,1,2,2, 0,0,0,1,0,2  ],
+      /* 159 */  [ 2,2,6,0,4,1, 4,0,5,1,1,2  ],
+      /* 160 */  [ 4,0,1,2,3,2, 4,0,3,2,6,0  ],
+      /* 161 */  [ 6,0,1,2,3,2, 6,0,4,0,1,2, 0,1,0,0,0,2  ],
+      /* 162 */  [ 1,1,3,2,6,0, 1,1,6,0,0,0, 0,0,6,0,4,0  ],
+      /* 163 */  [ 1,1,0,2,0,1, 0,2,1,1,6,0, 1,1,3,2,6,0, 0,2,6,0,4,0  ],
+      /* 164 */  [ 4,0,1,2,3,2, 4,0,3,2,6,0, 0,1,2,2,2,0  ],
+      /* 165 */  [ 0,2,2,0,0,0, 0,2,2,2,2,0, 4,0,3,2,6,0, 4,0,1,2,3,2  ],
+      /* 166 */  [ 2,0,0,1,2,2, 1,1,3,2,6,0, 1,1,6,0,0,0, 0,0,6,0,4,0  ],
+      /* 167 */  [ 0,2,6,0,4,0, 0,2,2,2,6,0, 1,1,3,2,2,0  ],
+      /* 168 */  [ 1,2,1,1,2,0, 1,2,2,0,4,0, 4,0,2,0,6,0  ],
+      /* 169 */  [ 0,0,0,2,0,1, 1,2,1,1,2,0, 1,2,2,0,4,0, 4,0,2,0,6,0  ],
+      /* 170 */  [ 0,0,2,0,4,0, 2,0,6,0,4,0  ],
+      /* 171 */  [ 0,2,0,1,2,0, 0,2,2,0,4,0, 4,0,2,0,6,0  ],
+      /* 172 */  [ 1,1,0,1,2,2, 2,2,4,0,1,1, 1,1,4,0,1,2, 2,2,6,0,4,0  ],
+      /* 173 */  [ 2,2,6,0,4,0, 2,2,4,0,0,2, 1,1,0,0,1,2  ],
+      /* 174 */  [ 0,1,2,2,6,0, 0,1,6,0,0,0, 0,0,6,0,4,0  ],
+      /* 175 */  [ 0,2,6,0,4,0, 0,2,2,2,6,0  ],
+      /* 176 */  [ 4,1,3,2,6,0, 4,1,0,2,3,2, 0,2,1,2,3,2  ],
+      /* 177 */  [ 4,1,0,1,0,0, 0,0,3,2,4,1, 4,1,3,2,6,0, 0,0,1,2,3,2  ],
+      /* 178 */  [ 1,1,3,2,6,0, 1,1,6,0,0,0, 0,0,6,0,4,1, 0,0,4,1,0,2  ],
+      /* 179 */  [ 6,0,1,1,3,2, 6,0,4,1,1,1, 4,1,0,1,1,1  ],
+      /* 180 */  [ 2,2,2,0,0,1, 4,1,3,2,6,0, 4,1,0,2,3,2, 0,2,1,2,3,2  ],
+      /* 181 */  [ 0,0,1,2,3,2, 0,0,3,2,2,0, 4,1,2,2,6,0  ],
+      /* 182 */  [ 1,1,3,2,2,0, 0,0,0,1,0,2, 6,0,4,1,2,2  ],
+      /* 183 */  [ 4,1,2,2,6,0, 2,0,1,1,3,2  ],
+      /* 184 */  [ 1,2,4,1,0,2, 4,1,1,2,2,0, 1,2,1,1,2,0, 4,1,2,0,6,0  ],
+      /* 185 */  [ 4,1,2,0,6,0, 4,1,0,1,2,0, 1,2,1,1,0,0  ],
+      /* 186 */  [ 0,2,6,0,4,1, 0,2,0,0,6,0, 0,0,2,0,6,0  ],
+      /* 187 */  [ 0,1,2,0,6,0, 0,1,6,0,4,1  ],
+      /* 188 */  [ 1,2,1,1,0,1, 1,2,0,1,0,2, 6,0,4,1,2,2  ],
+      /* 189 */  [ 0,0,1,2,1,1, 4,1,2,2,6,0  ],
+      /* 190 */  [ 0,0,0,1,0,2, 4,1,2,2,6,0  ],
+      /* 191 */  [ 4,1,2,2,6,0  ],
+      /* 192 */  [ 4,1,3,2,2,2, 4,1,5,1,3,2  ],
+      /* 193 */  [ 5,1,3,2,2,2, 5,1,2,2,4,1, 0,0,0,2,0,1  ],
+      /* 194 */  [ 4,1,3,2,2,2, 4,1,5,1,3,2, 0,0,1,1,1,2  ],
+      /* 195 */  [ 0,2,0,1,1,1, 0,2,1,1,1,2, 4,1,5,1,3,2, 4,1,3,2,2,2  ],
+      /* 196 */  [ 2,0,5,1,3,2, 2,0,0,1,5,1, 0,1,4,1,5,1  ],
+      /* 197 */  [ 2,0,0,0,0,2, 0,2,5,1,2,0, 2,0,5,1,3,2, 0,2,4,1,5,1  ],
+      /* 198 */  [ 1,1,1,2,0,0, 2,0,5,1,3,2, 2,0,0,1,5,1, 0,1,4,1,5,1  ],
+      /* 199 */  [ 0,2,4,1,5,1, 0,2,5,1,1,2, 2,0,1,1,3,2  ],
+      /* 200 */  [ 2,2,1,1,2,0, 2,2,4,1,1,1, 4,1,5,1,1,1  ],
+      /* 201 */  [ 0,1,0,0,0,2, 2,2,1,1,2,0, 2,2,4,1,1,1, 4,1,5,1,1,1  ],
+      /* 202 */  [ 2,0,1,2,0,0, 1,2,2,0,4,1, 2,0,2,2,4,1, 1,2,4,1,5,1  ],
+      /* 203 */  [ 1,2,4,1,5,1, 1,2,0,2,4,1, 2,0,2,2,0,1  ],
+      /* 204 */  [ 0,1,4,1,1,1, 1,1,4,1,5,1  ],
+      /* 205 */  [ 0,2,1,1,0,0, 0,2,4,1,1,1, 4,1,5,1,1,1  ],
+      /* 206 */  [ 0,0,5,1,1,2, 0,0,0,1,5,1, 0,1,4,1,5,1  ],
+      /* 207 */  [ 0,2,4,1,5,1, 0,2,5,1,1,2  ],
+      /* 208 */  [ 4,0,5,1,3,2, 4,0,3,2,0,2, 0,2,3,2,2,2  ],
+      /* 209 */  [ 4,0,0,1,0,0, 0,1,4,0,3,2, 4,0,5,1,3,2, 0,1,3,2,2,2  ],
+      /* 210 */  [ 1,2,0,0,1,1, 4,0,5,1,3,2, 4,0,3,2,0,2, 0,2,3,2,2,2  ],
+      /* 211 */  [ 0,1,3,2,2,2, 0,1,1,1,3,2, 4,0,5,1,1,2  ],
+      /* 212 */  [ 0,1,0,2,4,0, 0,1,4,0,2,0, 2,0,4,0,5,1, 2,0,5,1,3,2  ],
+      /* 213 */  [ 5,1,3,2,2,0, 5,1,2,0,4,0, 4,0,2,0,0,0  ],
+      /* 214 */  [ 0,1,0,2,0,0, 2,0,1,1,3,2, 4,0,5,1,1,2  ],
+      /* 215 */  [ 4,0,5,1,1,2, 1,1,3,2,2,0  ],
+      /* 216 */  [ 2,2,0,2,4,0, 4,0,1,1,2,2, 2,2,1,1,2,0, 4,0,5,1,1,1  ],
+      /* 217 */  [ 4,0,5,1,1,1, 4,0,1,1,0,0, 2,2,0,1,2,0  ],
+      /* 218 */  [ 2,2,0,0,2,0, 2,2,0,2,0,0, 5,1,1,2,4,0  ],
+      /* 219 */  [ 0,1,2,0,2,2, 4,0,5,1,1,2  ],
+      /* 220 */  [ 0,2,4,0,5,1, 0,2,5,1,0,1, 0,1,5,1,1,1  ],
+      /* 221 */  [ 0,0,5,1,1,1, 0,0,4,0,5,1  ],
+      /* 222 */  [ 0,1,0,2,0,0, 4,0,5,1,1,2  ],
+      /* 223 */  [ 4,0,5,1,1,2  ],
+      /* 224 */  [ 4,1,4,0,1,2, 4,1,1,2,2,2, 2,2,1,2,3,2  ],
+      /* 225 */  [ 0,2,0,1,0,0, 4,1,4,0,1,2, 4,1,1,2,2,2, 2,2,1,2,3,2  ],
+      /* 226 */  [ 4,0,0,0,1,1, 1,1,2,2,4,0, 4,0,2,2,4,1, 1,1,3,2,2,2  ],
+      /* 227 */  [ 1,1,3,2,2,2, 1,1,2,2,0,1, 4,0,0,2,4,1  ],
+      /* 228 */  [ 4,1,2,0,0,1, 2,0,4,1,1,2, 4,1,4,0,1,2, 2,0,1,2,3,2  ],
+      /* 229 */  [ 2,0,1,2,3,2, 2,0,0,0,1,2, 4,1,4,0,0,2  ],
+      /* 230 */  [ 4,1,4,0,0,0, 4,1,0,0,0,1, 3,2,2,0,1,1  ],
+      /* 231 */  [ 0,2,4,1,4,0, 2,0,1,1,3,2  ],
+      /* 232 */  [ 1,1,4,0,1,2, 1,1,2,0,4,0, 2,0,4,1,4,0, 2,0,2,2,4,1  ],
+      /* 233 */  [ 1,1,0,0,1,2, 2,0,2,2,0,1, 4,0,0,2,4,1  ],
+      /* 234 */  [ 4,1,2,0,2,2, 4,1,4,0,2,0, 4,0,0,0,2,0  ],
+      /* 235 */  [ 4,0,0,2,4,1, 0,1,2,0,2,2  ],
+      /* 236 */  [ 4,0,1,2,1,1, 4,0,1,1,4,1, 4,1,1,1,0,1  ],
+      /* 237 */  [ 4,1,4,0,0,2, 0,0,1,2,1,1  ],
+      /* 238 */  [ 0,1,4,0,0,0, 0,1,4,1,4,0  ],
+      /* 239 */  [ 0,2,4,1,4,0  ],
+      /* 240 */  [ 0,2,1,2,2,2, 1,2,3,2,2,2  ],
+      /* 241 */  [ 0,1,0,0,1,2, 0,1,1,2,2,2, 2,2,1,2,3,2  ],
+      /* 242 */  [ 0,0,1,1,3,2, 0,0,3,2,0,2, 0,2,3,2,2,2  ],
+      /* 243 */  [ 0,1,3,2,2,2, 0,1,1,1,3,2  ],
+      /* 244 */  [ 0,1,3,2,2,0, 0,1,0,2,3,2, 0,2,1,2,3,2  ],
+      /* 245 */  [ 0,0,1,2,3,2, 0,0,3,2,2,0  ],
+      /* 246 */  [ 0,2,0,0,0,1, 2,0,1,1,3,2  ],
+      /* 247 */  [ 2,0,1,1,3,2  ],
+      /* 248 */  [ 2,0,1,2,1,1, 2,0,2,2,1,2, 2,2,0,2,1,2  ],
+      /* 249 */  [ 2,2,0,1,2,0, 0,0,1,2,1,1  ],
+      /* 250 */  [ 0,2,0,0,2,0, 0,2,2,0,2,2  ],
+      /* 251 */  [ 0,1,2,0,2,2  ],
+      /* 252 */  [ 0,2,1,1,0,1, 0,2,1,2,1,1  ],
+      /* 253 */  [ 0,0,1,2,1,1  ],
+      /* 254 */  [ 0,2,0,0,0,1  ],
+      /* 255 */  [ ],
+   ];
+
+
+// Original Bézier drawings for the articulated model, in a shared design space.
+// Each outer path is sampled as a volume. The remaining paths describe its cel paint.
+const INK='#453b3b',HAIR='#ffe1e4',SHADE='#eab4c0',DEEP='#cc91a4',SKIN='#fff1e8';
+const cloth='#c0b5c3',clothShadow='#a698af',shoe='#51474d',socks='#4b4b52';
+const P=s=>new Path2D(s);
+function shape(c,s,col,outline=0,line=INK){
+  const path=typeof s==='string'?P(s):s;
+  c.fillStyle=col;c.fill(path);
+  if(outline){c.lineWidth=outline;c.strokeStyle=line;c.stroke(path)}
+}
+function line(c,s,col=INK,width=2){
+  c.lineWidth=width;c.strokeStyle=col;c.stroke(typeof s==='string'?P(s):s);
+}
+function oval(c,x,y,rx,ry,col,rotation=0){
+  c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,rotation,0,Math.PI*2);c.fill();
+}
+function clipped(c,path,draw){c.save();c.clip(typeof path==='string'?P(path):path);draw();c.restore()}
+const layers=[];
+function layer(id,bone,shapePath,base,z,depth,round,paint,options={}){
+  layers.push({id,bone,path:typeof shapePath==='string'?P(shapePath):shapePath,
+    base,z,depth,round,paint,...options});
+}
+// A loose S-curve carries the long back hair away from the playing hand.
+const back='M131 183 C128 153 142 120 171 106 C216 86 278 98 307 126 C322 145 329 170 333 194 C344 225 357 244 368 264 C384 290 389 315 378 328 Q380 311 368 300 C370 327 365 345 347 355 Q352 340 344 326 C342 348 327 361 309 366 Q313 358 311 352 C281 368 238 365 214 359 Q179 347 157 354 Q148 366 137 366 Q146 351 141 334 Q135 345 125 347 C134 323 118 310 113 291 C106 267 114 245 120 226 Q129 202 128 183Z';
+layer('long hair','hair',back,HAIR,-22,13,30,c=>{
+  shape(c,'M117 161 Q163 204 204 197 Q273 213 317 161 C321 210 332 238 351 259 C375 289 377 302 379 312 Q363 283 350 282 C360 307 357 333 350 344 Q349 329 338 319 C345 342 330 357 319 362 Q320 350 311 341 Q277 373 231 362 L157 368 Q166 344 149 313 Q148 336 136 344 Q143 321 126 296 C113 274 118 244 126 220Z',SHADE);
+  shape(c,'M132 196 C145 241 120 249 133 283 C144 308 154 312 154 333 C160 304 139 284 143 262 C146 240 159 214 154 192Z','#f9cfd7');
+  shape(c,'M287 194 C313 212 311 245 328 265 C349 291 350 299 352 309 C355 284 337 269 328 252 Q315 233 315 208Z','#ffe7e8');
+  line(c,'M333 223 C337 253 367 267 374 291 M334 281 Q351 305 347 324 M308 291 Q314 318 308 333 M131 253 Q122 275 135 294','#956f7d',2.1);
+  line(c,'M173 301 Q184 326 176 347 M283 316 Q302 344 286 356','#c18b9e',1.7);
+},{flex:'hair'});
+
+function leg(side){
+  const right=side==='far';
+  const path=right?'M231 351 Q246 346 257 356 L272 425 Q278 438 270 446 Q255 449 249 436 L226 372Z':'M186 353 Q202 346 214 355 L209 435 Q210 450 196 452 Q184 452 184 439 L180 374Z';
+  layer(side+' leg',right?'farLeg':'nearLeg',path,SKIN,-3,8,14,c=>{
+    shape(c,right?'M226 351L260 351L264 383Q248 386 234 382Z':'M179 347L217 349L214 380Q195 384 181 378Z','#f0c8bf');
+    if(right){
+      shape(c,'M234 393 Q246 395 265 389 L282 452 L251 455Z',socks,2.1);
+      line(c,'M241 397 Q254 399 266 394','#65626a',1.7);
+    }else{
+      shape(c,'M177 398 Q194 403 213 399 L215 461 L178 461Z',socks,2.1);
+      line(c,'M181 403 Q195 407 211 403','#65626a',1.7);
+    }
+  });
+  const boot=right?'M251 435 Q258 432 268 429 Q275 426 278 433 L286 442 Q292 449 285 454 Q277 459 261 459 Q252 458 250 451Z':'M183 438 Q195 442 207 438 Q213 443 212 453 L210 461 Q204 465 187 462 L175 458 Q171 453 176 447Z';
+  layer(side+' shoe',right?'farLeg':'nearLeg',boot,shoe,2,7,8,c=>{
+    shape(c,right?'M248 451 Q273 455 292 443L291 462H248Z':'M171 453 Q190 461 213 454L213 467H171Z','#393741');
+    line(c,right?'M256 440Q265 440 273 434':'M182 446Q193 451 204 447','#8f8289',2.6);
+  });
+}
+leg('far');leg('near');
+const skirt='M186 323 Q222 317 260 324 Q269 343 279 358 Q272 364 261 362 Q251 370 239 365 Q226 373 214 367 Q200 372 190 366 Q179 369 167 362 Q177 346 186 323Z';
+layer('pleated skirt','body',skirt,'#748461',1,8,14,c=>{
+  shape(c,'M191 327L199 326L187 370L177 367Z M215 327L222 326L214 371L203 371Z M239 325L246 325L249 367L240 369Z M258 326L263 330L277 362L267 364Z','#536a53');
+  for(const d of [-5,0,20,25,45,50,70,75,95,100]){
+    line(c,'M'+(176+d)+' 325l-4 48',d%2?'#b6b590':'#a4aa80',1.45);
+  }
+  line(c,'M164 349 Q217 356 280 343','#c4c599',2.75);
+  line(c,'M164 354 Q221 360 282 348','#c0bd8b',1);
+  for(const d of ['M196 332L186 361','M217 333L211 366','M239 331L241 365','M255 333L262 359'])line(c,d,'#52614e',1.8);
+},{surface:'plaid'});
+const jacket='M201 245 Q212 239 235 241 Q251 240 265 252 Q275 262 285 280 L273 301 L263 304 Q264 319 271 333 Q252 341 233 336 L225 331 Q218 341 201 340 Q183 340 175 336 Q183 318 182 301 L167 296 L158 279 Q172 254 189 250 Z';
+layer('school blazer','body',jacket,cloth,7,8,20,c=>{
+  shape(c,'M174 265 Q174 287 191 292 Q195 315 185 335 L174 339L180 305L153 291Z M257 259 Q255 288 254 314 L265 333 L276 331 L266 304 L284 280Z',clothShadow);
+  shape(c,'M195 247 Q219 242 250 247 L237 297 L223 309Z','#fff9f2',2.0);
+  shape(c,'M215 249 L230 249 L232 258 L227 264 L233 291 L225 304 L216 291 L221 265 L214 258Z','#456552',2.0);
+  clipped(c,'M215 249 L230 249 L232 258 L227 264 L233 291 L225 304 L216 291 L221 265 L214 258Z',()=>{line(c,'M209 282l31-13 M214 292l27-12','#cfbf72',2.8)});
+  shape(c,'M196 245 L211 241 L223 252 L214 263Z M226 253 L239 241 L250 248 L235 264Z','#fffbf4',1.65);
+  shape(c,'M188 252 L199 245 Q206 263 225 303 L201 284 L192 277 L199 271 L187 267Z M249 245 L261 252 L261 266 L250 271 L255 276 Q245 289 225 303 Q240 267 249 245Z','#d1c7cf',2);
+  line(c,'M192 250 L189 264 L202 269 M257 252 L258 265 L247 270','#fff8ee',2.75);
+  line(c,'M225 304Q224 319 225 331','#706777',2);
+  for(const [x,y] of [[225,310],[224,325]]){oval(c,x,y,3.2,3.2,INK);oval(c,x-.1,y-.3,2.0,2.0,'#e9cd89')}
+  shape(c,'M248 310 L263 307 L263 313 L249 317Z','#d3c8cf',1.6);
+  line(c,'M185 334 Q202 341 218 333 M234 332 Q249 337 266 331','#f9f1e7',2);
+});
+const strap='M251 248 Q262 247 269 252 Q254 279 233 305 L207 338 L198 333 Q230 295 251 248Z';
+layer('woven strap','body',strap,'#504a53',17,2.1,5,c=>{
+  line(c,'M261 252 Q235 297 201 334','#8f8290',1.5);
+  shape(c,'M243 275L253 280L250 285L240 280Z','#b8bcb7',1.2);
+});
+// Both arms are articulated. The picking cuff and fingers rotate together.
+const fretSleeve='M259 256 Q268 251 276 263 L294 290 L305 292 L309 310 Q301 322 287 326 Q275 327 270 318 L256 291Z';
+layer('fretting sleeve','body',fretSleeve,cloth,9,8,12,c=>{
+  shape(c,'M262 284Q275 309 286 311Q300 311 306 302L311 318L283 330L263 313Z',clothShadow);
+  line(c,'M280 310Q286 314 291 314','#96899e',1.8);
+});
+const upperSleeve='M183 252 Q162 252 152 274 Q145 285 146 297 Q146 305 156 310 L180 309 Q189 303 189 289 L198 268Z';
+layer('picking upper sleeve','body',upperSleeve,cloth,13,7,14,c=>{
+  shape(c,'M147 286Q154 300 173 297L187 281Q187 306 176 312L147 312Z',clothShadow);
+  line(c,'M160 268Q169 260 176 261','#d9cfd5',2.5);
+});
+const guitarMatrix=new DOMMatrix().translate(202,328).rotate(-20);
+function guitarPath(d){const path=new Path2D();path.addPath(P(d),guitarMatrix);return path}
+const instrument='M-59 1 C-58 -18 -48 -36 -35 -39 C-20 -43 -11 -28 2 -27 C16 -25 23 -36 35 -35 Q50 -37 51 -20 C43 -27 34 -23 32 -16 Q31 -12 33 -9 L132 -7 L141 -14 L178 -13 L176 -5 L178 6 L175 13 L143 12 L132 6 L28 7 C21 11 20 20 29 21 Q32 22 34 20 Q31 33 20 34 C10 35 4 26 -8 28 C-20 28 -24 42 -40 41 C-58 40 -62 22 -59 1Z';
+layer('electric guitar','guitar',guitarPath(instrument),'#7ebfac',29,5.0,10,c=>{
+  c.save();c.transform(guitarMatrix.a,guitarMatrix.b,guitarMatrix.c,guitarMatrix.d,guitarMatrix.e,guitarMatrix.f);
+  shape(c,'M-61 -2 Q-55 30 -42 34 Q-32 37 -21 29 Q-8 20 4 23 Q22 35 31 24 L38 39 L-48 52 L-64 22Z','#579e92');
+  shape(c,'M-54 -12 C-45 -33 -37 -40 -25 -35 Q-39 -34 -46 -16 Q-51 -4 -54 -6Z','#b9e0c9');
+  shape(c,'M-43 20 Q-25 25 -21 8 L-20 -9 Q-20 -18 -11 -18 Q-1 -17 4 -17 Q12 -17 20 -21 Q26 -24 28 -21 Q25 -15 28 -10 L29 6 Q20 9 19 16 Q17 21 22 25 Q16 27 9 24 Q-1 19 -10 24 L-27 36 Q-37 41 -44 35 Q-48 30 -43 20Z','#eee9d7',1.35);
+  shape(c,'M25 -8L134 -7L136 6L24 8Z','#584a4e',1.65);
+  shape(c,'M132 -7L142 -13L177 -12L175 -4L177 6L174 12L143 11L132 6Z','#d8b387',1.7);
+  for(const [x,w] of [[-21,8],[4,8]]){
+    shape(c,'M'+x+' -10h'+w+'v20h-'+w+'Z','#e0dfd5',2.3);
+    line(c,'M'+(x+4)+' -7v14','#9fa9a5',1);
+  }
+  shape(c,'M-37 -8h5v16h-5Z','#d8d8cf',1.9);
+  for(let f=1;f<=17;f++){
+    const x=134-154*(1-2**(-f/12));
+    line(c,'M'+x+' -6.6v11.5','#beb2a7',1.1);
+    if([3,5,7,9,12,15].includes(f))oval(c,x+2.3,-.9,1.15,1.4,'#e4dac5');
+  }
+  for(let i=0;i<6;i++){
+    const pegX=146+Math.min(i,5-i)*10,pegY=i<3?-7:7;
+    line(c,'M-28 '+(-5.5+i*2.23)+' L134 '+(-5+i*1.8)+' L'+pegX+' '+pegY,'#deddd0',.58);
+    oval(c,pegX,pegY,1.7,1.9,'#756f6b');
+  }
+  for(const [x,y] of [[-39,27],[-18,25]]){
+    oval(c,x,y,3.35,3.35,INK);oval(c,x-.7,y-1,1.1,1.0,'#a0a194');
+  }
+  c.restore();
+},{surface:'lacquer'});
+const pins=new Path2D();
+for(let i=0;i<3;i++)for(const side of [-1,1]){
+  const x=144+i*10,y=side*11;
+  pins.addPath(guitarPath('M'+x+' '+y+'l-.6 '+(side*4)+'q-1 '+(side*3)+' 2 '+(side*3.4)+'q3 .4 3 -2.2l-.7 '+(-side*5.2)+'Z'));
+}
+layer('tuning pegs','guitar',pins,'#aab6b1',28,2,3,c=>{},{outline:1.5,grid:1.15});
+const cuff='M150 286 Q155 281 164 286 L190 301 Q194 303 199 303 L203 317 Q196 326 189 326 L158 309 Q145 306 145 298 Q145 290 150 286Z';
+layer('picking forearm','pick',cuff,cloth,41,5,12,c=>{
+  shape(c,'M146 295Q150 303 159 303L191 318L202 315L200 326L187 330L146 308Z',clothShadow);
+  shape(c,'M187 299 Q196 300 201 304L205 315L196 323L187 320Q192 310 187 299Z','#fcf7ed',2);
+  line(c,'M156 305L181 318','#e0d8d9',1.6);
+  oval(c,181,311,2.0,2.0,'#8b7e8e');
+});
+layer('pick','pick','M210 311 Q215 308 218 313 L217 324 Q216 328 212 325 L206 318Z','#edb951',50,1.9,3,c=>{},{outline:1.8,grid:1.15});
+const hand='M196 303 Q201 297 209 299 Q215 299 218 304 Q220 307 217 309 Q221 312 218 316 Q218 320 214 321 Q211 325 207 322 L199 320 Q194 318 193 314Z';
+layer('picking fingers','pick',hand,SKIN,51,4,8,c=>{
+  line(c,'M204 305Q211 304 215 309 M210 315Q215 313 217 316','#9b7976',1.5);
+  oval(c,199,307,2,1.3,'#f6d0c5');
+},{outline:2.65,grid:1.8});
+const fretHand='M296 296 Q292 292 295 287 Q298 283 302 287 L305 291 Q307 287 311 287 Q315 286 316 290 Q320 289 322 293 Q324 297 321 301 L316 309 Q312 314 306 313 L299 311 Q295 309 294 304Z';
+layer('fretting fingers','fret',fretHand,SKIN,42,4,9,c=>{
+  line(c,'M316 290L312 297 M321 294L317 300 M306 292L303 298','#ab807d',1.7);
+  shape(c,'M293 305Q299 314 310 310L309 316L293 314Z','#faf2eb',1.6);
+},{outline:2.65,grid:1.8});
+
+// The portrait is drawn in its own local coordinates and attached at the
+// same eye line as the rest pose. The neck and cheeks share a skin surface.
+const portraitFrame=new DOMMatrix().translate(222.6,179.0).rotate(1.3).scale(1.19).translate(-183,-273.1);
+const rightJawCurve='Q247.0 300.0 242.8 304.2 C240.7 307.9 238.1 312.0 234.5 314.9 C226.1 321.3 213.3 325.9 201.6 329.6';
+const leftJawCurve='C162.2 329.4 144.7 326.0 131.4 319.6 C128.4 318.0 125.6 316.7 125.1 314.1 C124.0 309.7 124.6 303.1 124.4 298.0';
+const jawRight='M251.4 297.0 '+rightJawCurve;
+const jawLeft='M181.1 331.8 '+leftJawCurve;
+const cheekOutline='M124.4 298.0 Q114 277 113 258 Q112 228 146 204 Q189 175 230 198 C254 218 264 265 251.4 297.0 '+rightJawCurve+' C196.0 331.2 188.0 332.4 181.1 331.8 '+leftJawCurve+'Z';
+const throat='M180.4 327.1 Q190 325 202.1 325.6 L202.0 332.8 Q194.0 336.4 181.1 337.1Z';
+const tresses='M89.2 257.9 C86.8 232.9 89.4 208.9 100.7 187.5 C116.4 162.1 143.0 147.1 171.2 148.4 Q181.6 147.2 190.8 149.0 Q206.3 147.0 217.6 151.2 C243.8 157.7 267.6 180.3 277.6 205.8 C285.9 226.8 286.5 251.9 284.0 271.6 Q282.4 287.5 276.8 298.4 Q279.0 289.8 278.2 281.8 C275.3 294.4 270.4 300.7 258.3 304.1 Q260.9 300.6 261.5 293.0 C254.6 299.2 236.4 302.2 221.1 299.3 C232.7 287.1 239.9 269.8 242.3 251.9 C230.1 248.9 211.1 240.4 196.4 229.7 Q199.9 237.3 205.0 244.4 C193.4 248.4 173.0 244.0 165.7 222.3 C168.1 230.7 175.0 242.0 179.5 249.1 C162.9 243.8 153.6 226.3 153.0 204.6 C148.9 214.7 143.9 222.5 136.0 231.6 L134.3 241.9 Q132.4 239.9 131.2 235.8 Q123.7 246.0 114.6 253.2 C115.3 272.2 120.7 290.5 133.8 299.1 Q121.6 300.7 111.9 294.3 Q113.0 297.8 117.1 302.3 C105.3 296.2 100.4 285.5 98.5 274.3 Q98.5 286.0 104.6 297.1 C93.4 289.7 90.3 275.2 89.2 257.9Z';
+const rightLock='M246 294 Q256 287 262 287 C263 304 255 316 243 324 C232 332 220 335 219 342 Q217 349 223 357 Q214 363 204 361 C199 351 199 340 205 332 C211 326 223 324 232 316 Q242 309 246 294Z';
+const leftLock='M108 282 Q117 277 123 289 C121 306 127 317 140 322 C149 328 154 337 154 344 L152 356 Q145 359 139 354 Q143 346 138 337 C132 330 119 327 112 315 Q104 300 108 282Z';
+function portraitShape(...paths){
+  const result=new Path2D();
+  for(const path of paths)result.addPath(P(path),portraitFrame);
+  return result;
+}
+const portraitInk='#3e3737',hairLine='#ba8f9c';
+function drawEye(c,right,open,glance=0){
+  c.save();c.translate(right?218.7:147.8,right?273.1:273.5);
+  if(open<=.06){
+    const lash=right?'M-21 4 C-18 0 -11 -4 -4 -5 Q5 -5 15 1 Q16 2 15 3 Q3 -1 -4 0 Q-11 0 -18 6 Q-21 7 -21 4Z':'M-24 4 C-16 -3 -7 -7 0 -6 Q8 -6 12 -2 Q13 0 11 1 Q6 -1 1 -1 Q-10 -1 -21 6 Q-23 7 -24 4Z';
+    shape(c,lash,portraitInk);c.restore();return;
+  }
+  c.translate(0,(1-open)*3);c.scale(1,open);
+  const outside=right?'M-24 -12 Q-21 -18 -9 -19 Q7 -21 21 -13 C20 -2 18 10 11 15 Q2 20 -10 16 Q-24 12 -24 -12Z':'M-29 -8 Q-22 -18 -6 -19 Q4 -20 10 -13 Q12 -2 10 7 Q8 19 -5 17 C-18 17 -25 12 -29 -8Z';
+  shape(c,outside,'#fffefd');
+  clipped(c,outside,()=>{
+    const shadow=right?'M-26 -25H26V-4 Q4 -11 -23 -5Z':'M-32 -26H15V-6 Q-7 -12 -28 3Z';
+    shape(c,shadow,'#d3ced0');
+  });
+  c.save();c.translate(1.1*glance,.9*glance);
+  const iris=right?'M-12.2 .3 C-12 -8.2 -8 -15.3 -.6 -15.4 C6.7 -15.3 10.6 -9.7 10.8 0 C10.7 8.4 9.0 13.7 4.7 14.7 Q-.5 16.1 -6 14.2 C-10.7 12.5 -12.8 8.4 -12.2 .3Z':'M-12 .4 C-12.3 -7.6 -8 -14.7 -1.5 -15.2 C5.6 -15.6 10.2 -10.4 10.3 -2.2 C11.3 7.2 9.7 12.9 5.0 15.1 Q.2 17.1 -4.5 15.4 C-9.8 13.6 -12 7.1 -12 .4Z';
+  const color=c.createLinearGradient(0,-16,0,16);
+  color.addColorStop(0,'#91a4aa');color.addColorStop(.48,'#a9bcc1');color.addColorStop(1,'#c0d3d7');
+  shape(c,iris,color,1.5,portraitInk);
+  clipped(c,iris,()=>{
+    shape(c,'M-12 11 Q-5 5 3 7 Q9 7.8 12 12 L12 18H-12Z','#cbdde0');
+    oval(c,.55+glance*.4,.3+glance*.2,2.9,4.25,'#383234',-.035);
+    oval(c,-6.25,-7.7,2.8,4.2,'#f6fbfc',.42);
+  });
+  line(c,iris,portraitInk,1.12);
+  c.restore();
+  const upper=right?'M-24.7 -13.4 Q-24.3 -18.2 -21 -19.4 C-10.5 -23.0 7.6 -22.1 21.2 -14.5 Q21.1 -12.0 19.2 -10.3 C4.6 -16.1 -9.8 -18.9 -23.1 -11.2 Q-25.0 -10.9 -24.7 -13.4Z':'M-30 -9.7 C-23 -18.4 -12.6 -21.6 -2.6 -21.2 Q6.4 -21.1 10.9 -15.8 L9.7 -12.1 C.2 -18.0 -15.8 -17.3 -28.2 -6 Q-29 -6.7 -30 -9.7Z';
+  shape(c,upper,portraitInk);
+  c.restore();
+}
+function paintPortrait(c,pose){
+  c.save();
+  c.transform(portraitFrame.a,portraitFrame.b,portraitFrame.c,portraitFrame.d,portraitFrame.e,portraitFrame.f);
+  for(const curl of [leftLock,rightLock]){
+    shape(c,curl,'#f9dce0',1.4,portraitInk);
+    clipped(c,curl,()=>line(c,curl,'#e7b4c1',4.4));
+  }
+  // Leave the middle of the lower outline open into the shaded neck. This
+  // keeps its small natural ledge without forcing the jaw to meet at a tip.
+  shape(c,throat,'#dfb4a5',1.15,portraitInk);
+  shape(c,cheekOutline,'#fff2e9');
+  line(c,jawLeft,portraitInk,1.52);line(c,jawRight,portraitInk,1.52);
+  oval(c,133.7,304.1,7.0,2.7,'#f4bdba',.04);
+  oval(c,225.1,304.0,6.8,2.6,'#f4bdba',-.035);
+  drawEye(c,false,pose[0],pose[2]);drawEye(c,true,pose[1],pose[2]);
+  const wink=pose[0]>.98&&pose[1]<.5;
+  const mouth=wink?'M168 306 Q182 306.6 198.9 303.5 Q200 310.4 195.6 315.7 Q191.6 321.2 182.7 321.1 Q170.3 321 168 310.2Z':'M168 306.0 Q175.2 303.4 189.5 304.0 L192.9 304.1 Q194.1 306.0 195.4 304.1 L199.0 304.2 C199.8 313.1 195.5 319.6 185.7 320.0 C174.3 321.0 169.2 316.9 168 306.0Z';
+  shape(c,mouth,'#da9691',1.12,'#584342');
+  clipped(c,mouth,()=>{
+    shape(c,'M165 303H203V306 Q181 304.8 166 309Z','#ca8582');
+    if(wink)shape(c,'M192.8 304.4L198.6 303.5Q197.2 307.2 195.1 308.8Z','#fff2e6',.58,'#ae817c');
+  });
+  shape(c,tresses,'#ffe1e4',1.6,portraitInk);
+  clipped(c,tresses,()=>{
+    shape(c,'M88 254 C89 272 93 280 99.7 286.3 Q97 278 98 271 Q103 292 121 298 Q111 293 108 287 Q116 296 133 298.4 L133 304 L86 301Z','#f1c7d1');
+    shape(c,'M154 205 Q155 230 178 246 Q162 241 154 223Z M169 226Q183 245 202 243.6Q194 248 185 244.4Z','#f3ccd4');
+    shape(c,'M272.5 264 C272 278 270 288 263.6 295 Q265.1 287.6 263.4 283.3 Q253.6 299.4 225.2 298.3 Q235 302.6 246.5 301.6 L262 308 Q280 296 280 276Z','#efc1ce');
+    shape(c,'M90.7 228.0 C96 193 118.4 166.0 143.8 157.2 Q133.2 158.3 124.2 163.8 Q98.3 184.8 90.7 228Z','#fff1ef');
+    oval(c,165,187.8,3.3,4.7,'#fff0ef',.49);
+  });
+  line(c,'M143.9 166.4 C120.1 172.2 96.2 202.9 91.1 230.5 M218.0 166.7 C234.6 166.4 256.6 190.9 264.2 213.5 C271.3 234.0 274.0 265.6 270.3 282.8',portraitInk,1.13);
+  line(c,'M158.0 177.6 C154.9 184.8 152.4 192.6 153.0 204.6 M184.9 199.2 Q187.8 215.9 196.4 229.7 M208.6 209.3 Q212.7 231.3 235.8 249.6',portraitInk,1.18);
+  line(c,'M146.8 176.5 C132.4 182.4 118.2 211.7 114.6 251.7 M212.7 177.5 C230.4 186.3 244.8 215.5 243.7 245.5',hairLine,1.03);
+  line(c,'M129.4 204.7 Q127.2 218.6 129.4 229.4 M142.9 199.9 Q136.7 217.1 136 231.6 M174.9 153.6 Q178.6 153.3 182.4 155.6 Q187.6 152.9 192.1 153.5',hairLine,.98);
+  // Brows cross the fringe: their slightly raised inner corners matter to
+  // the expression even when the right eye closes on the accented beat.
+  line(c,'M128.5 230.1 Q140.5 226.8 152.0 232.3 M195.8 231.1 Q210.0 222.8 222.0 227.5','#42393b',1.35);
+  c.restore();
+}
+layer('head','head',portraitShape(leftLock,rightLock,throat,cheekOutline,tresses),HAIR,26,23,90,paintPortrait,
+  {flex:'head',outline:1.5,grid:1.4,expressive:true});
+
+// Marching Cubes follows nov25/volumeMesh.js: same corner ordering, lookup
+// table, linear zero crossings and interpolated gradients. Each ink contour
+// defines a signed field in XY; the Z term rounds it into a closed solid.
+function signedContour(bitmap,width,height){
+  // Two chamfer sweeps approximate signed distance in design pixels.
+  function distance(toSolid){
+    const d=new Float32Array(width*height);
+    for(let i=0;i<d.length;i++)d[i]=(bitmap[i]===1)===toSolid?0:10000;
+    const diag=Math.SQRT2;
+    for(let y=1;y<height-1;y++)for(let x=1;x<width-1;x++){
+      const i=y*width+x;d[i]=Math.min(d[i],d[i-1]+1,d[i-width]+1,d[i-width-1]+diag,d[i-width+1]+diag);
+    }
+    for(let y=height-2;y>=1;y--)for(let x=width-2;x>=1;x--){
+      const i=y*width+x;d[i]=Math.min(d[i],d[i+1]+1,d[i+width]+1,d[i+width+1]+diag,d[i+width-1]+diag);
+    }
+    return d;
+  }
+  const inside=distance(false),outside=distance(true);
+  for(let i=0;i<inside.length;i++)inside[i]=bitmap[i]?inside[i]-.5:.5-outside[i];
+  return inside;
+}
+function contourBounds(layer){
+  const c=document.createElement('canvas');c.width=490;c.height=500;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=ctx.fillStyle='#000';ctx.lineWidth=layer.outline??3.15;
+  ctx.fill(layer.path);ctx.stroke(layer.path);
+  const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+  let x0=c.width,y0=c.height,x1=0,y1=0;
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+    if(pixels[(x+y*c.width)*4+3]<96)continue;
+    x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+  }
+  const pad=10;x0-=pad;y0-=pad;x1+=pad;y1+=pad;
+  const w=x1-x0+1,h=y1-y0+1,mask=new Uint8Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)mask[x+y*w]=pixels[((x+x0)+(y+y0)*c.width)*4+3]>=96?1:0;
+  return {x0,y0,w,h,dist:signedContour(mask,w,h)};
+}
+function volumeMesh(layer,bounds){
+  const {x0,y0,w,h,dist}=bounds;
+  const step=layer.grid??2.25, dz=Math.min(step,layer.depth*.58);
+  const nx=Math.ceil(w/step),ny=Math.ceil(h/step),nz=Math.ceil(2*layer.depth/dz)+7;
+  const plane=nx*ny,z0=layer.z-layer.depth-3*dz,values=new Float32Array(plane*nz);
+  const clamp01=x=>Math.min(1,Math.max(0,x));
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const x=i*step,y=j*step,ix=Math.floor(x),iy=Math.floor(y);
+    const ax=x-ix,ay=y-iy,g=ix+w*iy;
+    const lo=dist[g]*(1-ax)+dist[g+1]*ax,hi=dist[g+w]*(1-ax)+dist[g+w+1]*ax;
+    const d=Number.isFinite(hi)?lo*(1-ay)+hi*ay:-8;
+    const reach=layer.depth*(.18+.82*Math.sqrt(clamp01(d/layer.round)));
+    for(let k=0;k<nz;k++)values[i+nx*j+k*plane]=Math.min(d,reach-Math.abs(z0+k*dz-layer.z));
+  }
+  const offset=[0,1,nx,nx+1,plane,plane+1,plane+nx,plane+nx+1],stride=[1,nx,plane];
+  const verts=[],edgeCache=new Map();
+  for(let k=1;k<nz-2;k++)for(let j=1;j<ny-2;j++)for(let i=1;i<nx-2;i++){
+    const base=i+nx*j+plane*k;let code=0;
+    for(let c=0;c<8;c++)if(values[base+offset[c]]>=0)code|=1<<c;
+    const edges=table[code];
+    for(let s=0;s<edges.length;s+=2){
+      const corner=edges[s],axis=edges[s+1],a=base+offset[corner],b=a+stride[axis],key=a*3+axis;
+      if(!edgeCache.has(key)){
+        const t=values[a]/(values[a]-values[b]);
+        const grid=[i+(corner&1),j+((corner>>1)&1),k+(corner>>2)];grid[axis]+=t;
+        const n=stride.map((q,k)=>((values[a-q]-values[a+q])*(1-t)+(values[b-q]-values[b+q])*t)/(k===2?dz:step));
+        const len=Math.hypot(...n)||1;
+        edgeCache.set(key,[x0+grid[0]*step+.5,y0+grid[1]*step+.5,z0+grid[2]*dz,n[0]/len,n[1]/len,n[2]/len]);
+      }
+      verts.push(...edgeCache.get(key));
+    }
+  }
+  return new Float32Array(verts);
+}
+function inkTexture(layer,{x0,y0,w,h},pose=[1,1]){
+  const c=document.createElement('canvas'),res=2.5;
+  c.width=Math.ceil(w*res);c.height=Math.ceil(h*res);
+  const ctx=c.getContext('2d');
+  ctx.fillStyle=INK;ctx.fillRect(0,0,c.width,c.height);
+  ctx.scale(c.width/w,c.height/h);ctx.translate(-x0,-y0);
+  ctx.lineCap=ctx.lineJoin='round';
+  shape(ctx,layer.path,layer.base,layer.outline??3.15);
+  clipped(ctx,layer.path,()=>layer.paint(ctx,pose));
+  return c;
+}
+
+const vs=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 p;
+layout(location=1) in vec3 n;
+uniform mat4 model,view;
+uniform vec4 bounds;
+uniform vec2 extent;
+uniform float pulse,loose;
+out vec2 uv;
+out vec3 normal,rest;
+void main(){
+  uv=(p.xy-bounds.xy)/bounds.zw;
+  vec3 position=p;
+  // Like the arm in example4, a rest-pose mesh is deformed every frame.
+  // Hair roots stay attached, while longer strands inherit a larger bend.
+  float weight=smoothstep(167.,369.,p.y)*loose;
+  float wave=sin(pulse*.25-p.y*.009);
+  position.x+=weight*(8.*wave+2.5*sin(pulse*.5-p.y*.014));
+  position.y+=weight*1.8*wave;
+  position.z+=weight*4.*cos(pulse*.25-p.x*.012);
+  vec4 q=view*model*vec4(position,1.);
+  normal=normalize(mat3(view*model)*(n+vec3(0.,-.036*weight*n.x,0.)));
+  rest=p;
+  gl_Position=vec4(q.x/extent.x,-q.y/extent.y,-q.z/400.,1.);
+}`;
+const fsSource=`#version 300 es
+precision highp float;
+in vec2 uv;
+in vec3 normal,rest;
+uniform sampler2D painted;
+uniform vec3 baseColor;
+uniform int surface;
+out vec4 color;
+void main(){
+  vec3 n=normalize(normal);
+  vec3 paint=texture(painted,uv).rgb;
+  float front=smoothstep(-.08,.19,n.z);
+  paint=mix(baseColor*.83,paint,front);
+  float light=dot(n,normalize(vec3(-.32,-.54,.78)));
+  paint*=.956+.044*smoothstep(-.15,.35,light);
+  if(surface==1){
+    float glint=pow(max(0.,dot(n,normalize(vec3(-.23,-.4,1.)))),52.);
+    paint+=vec3(.022,.029,.023)*glint;
+  }else if(surface==2){
+    vec2 f=rest.xy;
+    float weave=sin(f.x*2.7)*sin(f.y*2.7);
+    float fade=1.-smoothstep(.3,1.15,max(fwidth(f.x),fwidth(f.y)));
+    paint+=vec3(.008)*weave*fade;
+  }
+  color=vec4(paint,1.);
+}`;
+const ID=[1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1];
+const mxm=(a,b)=>a.map((_,n)=>a[n&3]*b[n&12]+a[n&3|4]*b[n&12|1]+a[n&3|8]*b[n&12|2]+a[n&3|12]*b[n&12|3]);
+const compose=(...m)=>m.reduce(mxm,ID);
+const move=(x,y,z=0)=>[...ID.slice(0,12),x,y,z,1];
+const {sin,cos,PI}=Math,TAU=PI*2;
+const rz=a=>[cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1,0,0,0,0,1];
+const ry=a=>[cos(a),0,-sin(a),0,0,1,0,0,sin(a),0,cos(a),0,0,0,0,1];
+const rx=a=>[1,0,0,0,0,cos(a),sin(a),0,0,-sin(a),cos(a),0,0,0,0,1];
+const pivot=(x,y,z,...rot)=>compose(move(x,y,z),...rot,move(-x,-y,-z));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const scene=document.querySelector('#scene'),statusLine=document.querySelector('#status'),tempo=document.querySelector('#bpm');
+const play=document.querySelector('#play'),reset=document.querySelector('#reset'),dots=[...document.querySelectorAll('.dots b')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let beats=0,elapsed=0,yaw=0,tilt=0,playing=!reduced.matches,drag=null;
+function displayPlay(){play.setAttribute('aria-pressed',String(playing));play.querySelector('span').textContent=playing?'Pause':'Play'}
+displayPlay();
+play.onclick=()=>{playing=!playing;displayPlay()};
+reduced.addEventListener('change',()=>{playing=!reduced.matches;displayPlay()});
+reset.onclick=()=>{yaw=tilt=0};
+tempo.oninput=()=>document.querySelector('#speed').value=tempo.value+' BPM';
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag=[e.pointerId,e.clientX,e.clientY,yaw,tilt];scene.focus({preventScroll:true})};
+scene.onpointermove=e=>{
+  if(!drag||drag[0]!==e.pointerId)return;
+  yaw=clamp(drag[3]+(e.clientX-drag[1])*.006,-.41,.41);
+  tilt=clamp(drag[4]+(e.clientY-drag[2])*.004,-.17,.17);
+};
+scene.onlostpointercapture=()=>drag=null;
+scene.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){yaw=clamp(yaw+(e.key==='ArrowRight'?.075:-.075),-.41,.41);e.preventDefault()}
+  else if(e.key===' '){play.click();e.preventDefault()}
+};
+const poses=[[1,1],[.65,.65],[.32,.32],[.03,.03],[1,.67],[1,.31],[1,.025],[1,1,.5],[1,1,1]];
+function facialPose(beat){
+  const b=(beat+.36)%8, distance=(time,center)=>Math.abs(time-center);
+  // Wink on the turnaround, then blink naturally two beats later.
+  const wink=distance(b,2.65);
+  if(wink<.30)return 6;if(wink<.38)return 5;if(wink<.46)return 4;
+  const blink=distance(b,6.38);
+  if(blink<.075)return 3;if(blink<.15)return 2;if(blink<.23)return 1;
+  const glance=distance(b,4.80);
+  if(glance<.52)return 8;if(glance<.77)return 7;
+  return 0;
+}
+function run(){
+  const gl=scene.getContext('webgl2',{antialias:true,alpha:true});
+  if(!gl)throw new Error('Enable WebGL 2 to display the animated model.');
+  const prog=gl.createProgram();
+  for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fsSource]]){
+    const sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(prog,sh);
+  }
+  gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const u=Object.fromEntries(['model','view','extent','pulse','loose','bounds','baseColor','surface','painted'].map(name=>[name,gl.getUniformLocation(prog,name)]));
+  const draws=layers.map(layer=>{
+    const b=contourBounds(layer),mesh=volumeMesh(layer,b),vao=gl.createVertexArray();
+    gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
+    for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12)}
+    const textures=(layer.expressive?poses:[[1,1]]).map(pose=>{
+      const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,inkTexture(layer,b,pose));
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;
+    });
+    return {layer,vao,textures,count:mesh.length/6,bounds:[b.x0,b.y0,b.w,b.h],baseColor:[1,3,5].map(i=>parseInt(layer.base.slice(i,i+2),16)/255)};
+  });
+  gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gl.uniform1i(u.painted,0);statusLine.textContent='';
+  let prev=performance.now(),lastState='',lastDot=-1;
+  function frame(now){
+    const dt=document.hidden?0:Math.min(.09,(now-prev)/1000);prev=now;
+    if(playing){beats+=dt*tempo.value/60;elapsed+=dt}
+    const dpr=Math.min(devicePixelRatio,2.1),w=Math.max(1,Math.round(scene.clientWidth*dpr)),h=Math.max(1,Math.round(scene.clientHeight*dpr));
+    const state=[w,h,beats,yaw,tilt,playing].join('/');
+    if(state===lastState){requestAnimationFrame(frame);return}lastState=state;
+    if(w!==scene.width||h!==scene.height){scene.width=w;scene.height=h;gl.viewport(0,0,w,h)}
+    const beat=TAU*beats,slow=beat*.25,accent=(1+cos(beat))*.5;
+    const sway=.024*sin(slow)-.017;
+    const body=compose(move(2*sin(slow),-2.6*accent),pivot(224,341,6,rz(sway)));
+    const head=compose(body,pivot(229,242,22,rz(-.025+.045*sin(slow+.5)),ry(.017*sin(slow)),rx(.014*cos(beat))));
+    const pick=compose(body,pivot(155,293,39,rz(.185+.235*sin(beat+.23))));
+    const fret=compose(body,move(3.5*sin(slow),-1.3*sin(slow)));
+    const nearLeg=compose(move(.5*sin(slow),0),pivot(196,452,1,rz(.009*sin(slow))));
+    const farLeg=compose(move(0,-2*accent),pivot(240,361,0,rz(-.038-.058*accent)));
+    const mats={hair:head,head,body,guitar:body,pick,fret,nearLeg,farLeg};
+    gl.uniformMatrix4fv(u.view,false,compose(rx(tilt),ry(yaw),move(-242,-246,-10)));
+    const halfH=Math.max(244,160/(w/h));gl.uniform2f(u.extent,halfH*w/h,halfH);gl.uniform1f(u.pulse,beat%(TAU*8));
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    for(const d of draws){
+      gl.uniformMatrix4fv(u.model,false,mats[d.layer.bone]);gl.uniform1f(u.loose,d.layer.flex==='hair'?1:0);
+      gl.uniform4fv(u.bounds,d.bounds);gl.uniform3fv(u.baseColor,d.baseColor);
+      gl.uniform1i(u.surface,d.layer.surface==='lacquer'?1:d.layer.surface==='plaid'?2:0);
+      gl.bindTexture(gl.TEXTURE_2D,d.textures[d.layer.expressive?facialPose(beats):0]);
+      gl.bindVertexArray(d.vao);gl.drawArrays(gl.TRIANGLES,0,d.count);
+    }
+    const active=playing?Math.floor(beats)%4:-1;
+    if(active!==lastDot){dots.forEach((d,i)=>d.classList.toggle('on',i===active));lastDot=active}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+scene.addEventListener('webglcontextlost',e=>{e.preventDefault();statusLine.textContent='Restoring graphics…'});
+scene.addEventListener('webglcontextrestored',()=>location.reload());
+requestAnimationFrame(()=>{try{run()}catch(e){statusLine.textContent=e.message;console.error(e);play.disabled=tempo.disabled=reset.disabled=true}});
+
+</script>
+</body></html>
