@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B-spline vase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>B-spline vase</h1>
+    <p>Eight cubic segments make the profile. A full turn around the vertical axis makes the vase.</p>
+  </header>
+  <div class="experiment">
+    <figure>
+      <div class="scene">
+        <canvas id="view" tabindex="0" aria-label="Vase in 3D. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+        <p id="renderError" hidden>Open this file in a browser with WebGL 2 to see the vase.</p>
+      </div>
+      <figcaption><span>Drag to rotate · Scroll to zoom</span><button id="camera">Reset view</button></figcaption>
+    </figure>
+    <section aria-labelledby="profileTitle">
+      <div class="row"><h2 id="profileTitle">Profile</h2><button id="reset">Reset shape</button></div>
+      <p class="instruction">Drag a dot. The orange line shows the tangent at the join.</p>
+      <svg id="plot" viewBox="0 0 320 252" aria-label="Vase cross section. Tab to a control point and use the arrow keys to move it.">
+        <g id="grid"></g>
+        <path id="bodyOutline"></path>
+        <path id="axis"></path>
+        <path id="polygon"></path>
+        <path id="curve"></path>
+        <g id="handles"></g>
+        <g id="marker" pointer-events="none"><line id="tangent"></line><circle id="knot" r="3.7"></circle></g>
+      </svg>
+      <div class="join-controls">
+        <label>Join <select id="join" aria-label="Join to inspect"></select></label>
+        <label><input type="checkbox" id="mark" checked> Mark on vase</label>
+      </div>
+      <div class="derivatives" aria-label="One-sided derivatives at the selected join">
+        <span id="leftLabel"></span><output id="leftValue"></output>
+        <span id="rightLabel"></span><output id="rightValue"></output>
+      </div>
+      <details><summary>Why do the derivatives match?</summary>
+        <p>Each segment uses four consecutive controls. At the join from (A, B, C, D) to (B, C, D, E), both segments reach (B + 4C + D) / 6. Differentiating the cubic basis at the two ends gives (D − B) / 2 on both sides. The numbers above are (change in radius, change in height) per unit of spline parameter.</p>
+      </details>
+    </section>
+  </div>
+  <footer>Cubic basis from the Dec 02 class example <code>cubic-curves.html</code>.</footer>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="spline.js"></script>
+<script src="scene.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

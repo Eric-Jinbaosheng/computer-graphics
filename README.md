@@ -21,3 +21,5 @@ Static HTML and JavaScript/WebGL. Open the live site in a browser with WebGL sup
 - [Assignment 9: A Love Letter](https://eric-jinbaosheng.github.io/computer-graphics/hw9/) — perspective-aligned 3D text and a heart-shaped firework.
 
 - [Assignment 10: Rehearsal Room](https://eric-jinbaosheng.github.io/computer-graphics/hw10/) — an animated Marching Cubes portrait of Anon Chihaya playing guitar.
+
+- [Assignment 11: B-spline vase](https://eric-jinbaosheng.github.io/computer-graphics/hw11/) — drag the profile controls to reshape the vase and compare derivatives at each join.
