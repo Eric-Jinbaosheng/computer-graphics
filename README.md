@@ -8,7 +8,7 @@ Baosheng Jin · New York University
 
 An interactive WebGL pottery studio. Shape a vase on the wheel, paint cobalt onto its surface, and stop the kiln when the glaze reaches the line you want. Repeat a firing with the same brushwork to see how time changes the result.
 
-[Open the pottery studio](https://eric-jinbaosheng.github.io/computer-graphics/final-project/) · [Watch the full walkthrough (0:59, MP4)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/media/kinetic-kiln.mp4) · [Project source](./final-project/)
+[Open the pottery studio](https://eric-jinbaosheng.github.io/computer-graphics/final-project/) · [Watch the full walkthrough (0:59, MP4)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/media/kinetic-kiln.mp4) · [Download the presentation (.pptx)](https://github.com/Eric-Jinbaosheng/computer-graphics/raw/refs/heads/main/final-project/Kinetic-Kiln.pptx) · [Project source](./final-project/)
 
 [![Full recorded walkthrough of Kinetic Kiln. Click to open the video with playback controls.](./final-project/media/walkthrough.webp)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/media/kinetic-kiln.mp4)
 
