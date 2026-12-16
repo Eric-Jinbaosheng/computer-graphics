@@ -37,6 +37,7 @@ function setSpin(value){
 function toggleSpin(){if(rpm){resumeRpm=rpm;setSpin(0);}else setSpin(resumeRpm||3);}
 function setGuide(on){guide=on;scene.guide.visible=on;$('guide').setAttribute('aria-pressed',on);}
 function ui(){
+  $('mend').hidden=phase!=='done';
   const m=modes[phase];['phaseLabel','heading','hint','primary'].forEach((id,i)=>$(id).textContent=m[i]);$('keyText').textContent=tips[phase];
   $('shapeControls').hidden=phase!=='shape';$('glazeControls').hidden=phase!=='glaze';$('fireControls').hidden=!['fire','done'].includes(phase);
   $('wheelControls').hidden=phase==='fire';$('spin').hidden=phase==='fire';$('primary').disabled=phase==='glaze'&&field.painted<.01;
@@ -84,6 +85,21 @@ $('primary').onclick=()=>{if(phase==='shape')nextMode('glaze');else if(phase==='
 $('secondary').onclick=()=>{if(phase==='done')rework();else if(phase==='glaze')nextMode('shape');};
 $('tabShape').onclick=()=>nextMode('shape');$('tabGlaze').onclick=()=>phase==='done'?rework():nextMode('glaze');
 $('reset').onclick=()=>{if(phase==='done'){newVessel();return;}selectForm(name,false);toast('Starting profile restored');};
+$('mend').onclick=()=>{
+  field.upload();
+  const pigments=Uint8Array.from(field.mass,(_,i)=>field.pixels[4*i]);
+  const vase=JSON.stringify({points,angle:scene.wheel.rotation.y,pigment:btoa(String.fromCharCode(...pigments))});
+  if(location.protocol==='file:'){
+    location.href='../index.html#vase='+encodeURIComponent(vase);
+    return;
+  }
+  try {
+    sessionStorage.setItem('afterfire.porcelain',vase);
+    location.href='../index.html';
+  } catch {
+    location.href='../index.html#vase='+encodeURIComponent(vase);
+  }
+};
 $('spin').onclick=toggleSpin;$('speed').oninput=e=>setSpin(e.target.value);
 $('brush').oninput=e=>{brush=+e.target.value;$('brushRead').textContent=['','Fine','Medium','Broad'][brush];};
 $('guide').onclick=()=>setGuide(!guide);

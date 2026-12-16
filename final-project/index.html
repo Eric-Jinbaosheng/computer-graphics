@@ -1,21 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f4ef"><link rel="icon" href="data:,"><title>Kinetic Kiln · Pottery Studio</title><link rel="stylesheet" href="studio.css"></head>
-<body><header class="mast"><div class="brand"><i class="seal" aria-hidden="true"><b></b></i>Kinetic Kiln</div><div class="studio-name">Pottery studio</div><button id="shelfOpen" class="quiet">Shelf <span id="count">0</span></button></header>
-<main><nav class="steps" aria-label="Studio stages"><button id="tabShape">Shape</button><i></i><button id="tabGlaze">Glaze</button><i></i><button id="tabFire" disabled>Fire</button></nav>
-<div class="layout"><section class="stage" id="stage" aria-label="Interactive three-dimensional pottery wheel">
-<canvas id="view" tabindex="0" aria-label="Pottery wheel. Drag the vessel to shape or paint. Keyboard controls are available in the studio panel."></canvas>
-<div class="stage-top"><div class="stage-tag"><i></i><span id="wheelState">Wheel running</span></div><button id="guide" class="guide" aria-pressed="false"><span aria-hidden="true">⌗</span> Geometry <kbd>X</kbd></button></div>
-<div class="stage-bottom"><div class="stage-caption"><span class="spec-label">ON THE WHEEL</span><strong id="vesselName">Meiping</strong></div><button id="spin" class="glass" aria-label="Pause wheel">Ⅱ</button></div>
-<div id="fallback" hidden>WebGL 2 is unavailable. Open this studio in a browser with hardware acceleration enabled.</div></section>
-<aside class="panel">
-<div class="phase-head"><div id="phaseLabel" class="eyebrow">Throwing</div><h1 id="heading">Shape the clay</h1><p id="hint">Drag the clay sideways to press in a waist or pull out a shoulder.</p></div>
-<div id="shapeControls"><div class="field-head"><h2>Starting form</h2></div><div class="forms" id="forms"></div></div>
-<div id="glazeControls" hidden><div class="field-head"><h2>Brush</h2><span class="pigment"><i></i> Cobalt blue</span></div><label class="range-row" for="brush">Brush width <output id="brushRead">Medium</output></label><input id="brush" type="range" min="1" max="3" step="1" value="2"><div class="row-actions"><button id="ring">Brush a full ring</button><button id="undoPaint">Undo stroke</button></div></div>
-<div id="fireControls" hidden><div class="field-head"><h2>Kiln time</h2><output id="kilnTime">0.0 s</output></div><progress id="heat" max="14" value="0"></progress><p class="small" id="fireNote">Watch the thickest marks travel down the wall.</p></div>
-<div id="wheelControls"><label class="range-row" for="speed">Wheel speed <output id="speedRead">3 RPM</output></label><input id="speed" type="range" min="0" max="12" value="3" step="1"></div>
-<div class="panel-foot"><button id="primary" class="primary">Apply glaze</button><div class="row-actions"><button id="secondary" hidden></button><button id="reset" class="text-btn">Reset form</button></div></div>
-<details id="keys"><summary>Controls &amp; technique</summary><p id="keyText"></p><p>Geometry view shows the B-spline control profile, tangent and surface normal. The cubic basis is adapted from the December 2 class example. Three.js handles display.</p></details>
-</aside></div></main>
-<dialog id="shelf"><div class="dialog-head"><h2>Firing shelf</h2><button id="shelfClose">Close</button></div><p class="small" id="shelfNote"></p><div id="pieces"></div></dialog>
-<div id="status" role="status" aria-live="polite"></div>
-<script src="three.min.js"></script><script src="spline.js"></script><script src="glaze.js"></script><script src="wheel.js"></script><script src="studio.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Afterfire · Kinetic Kiln</title>
+  <meta name="theme-color" content="#071420">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="afterfire.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><i class="mark" aria-hidden="true"></i>Kinetic Kiln</div>
+    <div class="top-actions">
+      <button id="sound" aria-pressed="true"><span aria-hidden="true" class="bars"><i></i><i></i><i></i><i></i></span><span id="soundText">Sound on</span></button>
+      <a href="studio/index.html">Make a vase</a>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-live="polite">
+      <div class="edition">Afterfire</div>
+      <h1 id="title"></h1>
+      <p id="hint"></p>
+      <div id="match" hidden>
+        <div class="gauge"><i id="fill"></i></div>
+        <div class="readout"><span id="percent"></span><button id="clue">Show hint</button></div>
+        <p id="direction" hidden></p>
+      </div>
+      <div id="anglePanel" hidden>
+        <div class="readout"><label for="angle">View angle <output id="degrees">0°</output></label><button id="rays" aria-pressed="false">Show rays <kbd>X</kbd></button></div>
+        <input id="angle" type="range" min="0" max="78" step="1" value="0">
+      </div>
+      <div id="actions" hidden>
+        <button id="advance" class="gold"></button>
+        <button id="again"></button>
+      </div>
+    </section>
+    <section id="stage" aria-label="3D porcelain puzzle">
+      <canvas id="art" tabindex="0" aria-label="Tap the porcelain to break it. Drag to line up the shards. Use Enter and the arrow keys with the canvas focused."></canvas>
+      <div id="impact" hidden></div>
+      <div id="unavailable" hidden>This piece needs WebGL 2. Open it in a browser with hardware acceleration enabled.</div>
+    </section>
+    <nav id="forms" aria-label="Choose a vessel"></nav>
+    <div id="gameTools" hidden><button id="restart">Start over</button></div>
+  </main>
+  <script src="studio/three.min.js"></script>
+  <script src="studio/spline.js"></script>
+  <script src="studio/wheel.js"></script>
+  <script src="porcelain.js"></script>
+  <script src="fracture.js"></script>
+  <script src="afterfire.js"></script>
+</body>
+</html>

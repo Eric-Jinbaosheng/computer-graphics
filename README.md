@@ -4,15 +4,26 @@ Baosheng Jin · New York University
 
 [View all assignments](https://Eric-Jinbaosheng.github.io/computer-graphics/) · [NYU i6 mirror](https://i6.cims.nyu.edu/~bj2410/graphics/)
 
-## Final project · Kinetic Kiln
+## Final project · Afterfire
 
-An interactive WebGL pottery studio. Shape a vase on the wheel, paint cobalt onto its surface, and stop the kiln when the glaze reaches the line you want. Repeat a firing with the same brushwork to see how time changes the result.
+Can a broken vase look whole? Tap the porcelain to break it, then drag until the painted mountains line up. Switch to the side view to see how far apart the pieces still are. **Mend with gold** brings them back together and traces the cracks in gold.
 
-[Open the pottery studio](https://eric-jinbaosheng.github.io/computer-graphics/final-project/) · [Watch the full walkthrough (0:59, MP4)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/media/kinetic-kiln.mp4) · [Download the presentation (.pptx)](https://github.com/Eric-Jinbaosheng/computer-graphics/raw/refs/heads/main/final-project/Kinetic-Kiln.pptx) · [Project source](./final-project/)
+[Play Afterfire](https://eric-jinbaosheng.github.io/computer-graphics/final-project/) · [Download the presentation (.pptx)](https://github.com/Eric-Jinbaosheng/computer-graphics/raw/refs/heads/main/final-project/Kinetic-Kiln.pptx) · [Read the three-minute English script](./final-project/presentation.md) · [Project source](./final-project/)
 
-[![Full recorded walkthrough of Kinetic Kiln. Click to open the video with playback controls.](./final-project/media/walkthrough.webp)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/media/kinetic-kiln.mp4)
+[![Afterfire opens with a porcelain vase painted with mountains and a gold sun.](./final-project/media/afterfire.jpg)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/)
 
-The recording follows one meiping vase from shaping to the firing shelf. The geometry overlay shows its cubic B-spline profile, tangent and normal. Two firings of the same cobalt brushwork stop at **1.9 seconds** and **8.6 seconds** so you can compare the length of the glaze trails.
+### How the graphics work
+
+- **[HW11](./hw11/) · Cubic B-splines.** Revolving a [spline profile](./final-project/studio/spline.js) creates the vase. Its derivative determines the surface normals for lighting.
+- **[HW3](./hw3/notes.html) · Half-spaces.** The [fracture algorithm](./final-project/fracture.js) clips half-planes on the unwrapped surface to create Voronoi cells, then maps each cell back onto the curved vase.
+- **[HW9](./hw9/) · Perspective.** The [puzzle](./final-project/afterfire.js) scales and shifts each shard along viewing rays. In the side view, press **X** and slide the angle back to **0°** to see the original and displaced points line up.
+- **GLSL shaders.** A vertex shader manages occlusion near the matching view. A fragment shader reveals raised gold seams outward from the tap. Three.js handles WebGL rendering, cameras, ray picking and standard materials.
+
+### Kinetic Kiln pottery studio
+
+[Open the studio](https://eric-jinbaosheng.github.io/computer-graphics/final-project/studio/) · [Watch the pottery walkthrough (0:59, MP4)](https://eric-jinbaosheng.github.io/computer-graphics/final-project/media/kinetic-kiln.mp4)
+
+Drag the clay to reshape it, press **X** to inspect the spline, then apply cobalt glaze and fire the vase. Choose **Break & mend this vase** to use your own piece in Afterfire. The studio recording compares two firings of the same brushwork at 1.9 and 8.6 seconds.
 
 ## Assignments
 
